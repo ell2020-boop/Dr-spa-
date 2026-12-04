@@ -378,7 +378,7 @@ export default function App() {
       </div>
 
       {/* TOP BAR CONTRACT */}
-      <header className="sticky top-0 z-40 bg-[#FAF9F5]/90 backdrop-blur-md border-b border-[#E6E2D6] px-6 lg:px-12 py-4 flex items-center justify-between gap-8">
+      <header className="sticky top-0 z-40 bg-[#FAF9F5]/90 backdrop-blur-md border-b border-[#E6E2D6] px-4 sm:px-6 lg:px-12 py-3 sm:py-4 flex items-center justify-between gap-4 sm:gap-8">
         <a href="#" className="flex items-center gap-2 group whitespace-nowrap shrink-0">
           <div className="w-10 h-10 rounded-full bg-[#1A2E26] text-[#D4AF37] flex items-center justify-center font-serif text-xl font-bold shadow-sm">
             Dr
