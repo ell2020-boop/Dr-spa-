@@ -379,31 +379,31 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen w-full overflow-x-hidden bg-[#FAF9F5] text-[#2C2A29] font-sans selection:bg-[#D4AF37]/20">
+    <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#FAF9F5] text-[#2C2A29] font-sans selection:bg-[#D4AF37]/20">
       
       {/* TOP NOTIFICATION BAR */}
-      <div className="bg-[#1A2E26] text-[#FAF9F5] text-xs py-2 px-4 tracking-wider font-medium flex items-center justify-between sm:justify-center gap-6 animate-fade-in-up">
+      <div className="bg-[#1A2E26] text-[#FAF9F5] text-xs py-2 px-3 sm:px-4 tracking-wider font-medium flex items-center justify-between sm:justify-center gap-2 sm:gap-6 animate-fade-in-up w-full max-w-full">
         <span className="hidden sm:inline">✨ 32 First Avenue, Ibara, Abeokuta, Ogun State</span>
         <span className="hidden md:inline">·</span>
-        <span>Open Daily: 9:00 AM – 9:00 PM</span>
+        <span className="truncate text-[11px] sm:text-xs">Open Daily: 9:00 AM – 9:00 PM</span>
         <span className="hidden md:inline">·</span>
         <a 
           href="tel:+2348030003777" 
-          className="inline-flex items-center gap-1.5 bg-[#D4AF37] text-[#1A2E26] px-3 py-1 rounded-full text-xs font-semibold hover:bg-[#E5C158] transition-colors shadow-sm"
+          className="inline-flex items-center gap-1.5 bg-[#D4AF37] text-[#1A2E26] px-2.5 sm:px-3 py-1 rounded-full text-xs font-semibold hover:bg-[#E5C158] transition-colors shadow-sm shrink-0 whitespace-nowrap"
         >
           <Phone className="w-3.5 h-3.5" /> Call Us
         </a>
       </div>
 
-      {/* TOP BAR CONTRACT */}
-      <header className="sticky top-0 z-40 bg-[#FAF9F5]/90 backdrop-blur-md border-b border-[#E6E2D6] px-4 sm:px-6 lg:px-12 py-3 sm:py-4 flex items-center justify-between gap-4 sm:gap-8 animate-fade-in-up">
+      {/* TOP BAR / HEADER */}
+      <header className="sticky top-0 z-40 bg-[#FAF9F5]/90 backdrop-blur-md border-b border-[#E6E2D6] px-3 sm:px-6 lg:px-12 py-2.5 sm:py-4 flex items-center justify-between gap-2 sm:gap-8 animate-fade-in-up w-full max-w-full">
         <a href="#" className="flex items-center gap-2 group whitespace-nowrap shrink-0">
-          <div className="w-10 h-10 rounded-full bg-[#1A2E26] text-[#D4AF37] flex items-center justify-center font-serif text-xl font-bold shadow-sm">
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#1A2E26] text-[#D4AF37] flex items-center justify-center font-serif text-lg sm:text-xl font-bold shadow-sm">
             Dr
           </div>
           <div>
-            <span className="font-serif text-xl font-bold tracking-tight text-[#1A2E26] block">Dr Spa</span>
-            <span className="text-[10px] uppercase tracking-widest text-[#766E65] block">Beauty & Wellness</span>
+            <span className="font-serif text-lg sm:text-xl font-bold tracking-tight text-[#1A2E26] block leading-tight">Dr Spa</span>
+            <span className="text-[9px] sm:text-[10px] uppercase tracking-widest text-[#766E65] block">Beauty & Wellness</span>
           </div>
         </a>
 
@@ -418,13 +418,13 @@ export default function App() {
         <div className="flex items-center gap-3 shrink-0">
           <button 
             onClick={() => handleOpenBooking()}
-            className="px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#FAF9F5] bg-[#1A2E26] rounded-full hover:bg-[#254136] transition-all shadow-sm whitespace-nowrap shrink-0"
+            className="hidden lg:inline-flex px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#FAF9F5] bg-[#1A2E26] rounded-full hover:bg-[#254136] transition-all shadow-sm whitespace-nowrap shrink-0"
           >
             Book Appointment
           </button>
           <button 
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 text-[#1A2E26]"
+            className="lg:hidden p-2 text-[#1A2E26] hover:bg-[#EFECE6] rounded-full transition-colors shrink-0 focus:outline-none flex items-center justify-center"
             aria-label="Toggle Menu"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -467,10 +467,10 @@ export default function App() {
           <div className="inline-flex items-center gap-2 bg-[#D4AF37]/20 border border-[#D4AF37]/40 px-4 py-1.5 rounded-full text-xs uppercase tracking-widest text-[#D4AF37] mb-6 backdrop-blur-sm">
             <Sparkles className="w-3.5 h-3.5" /> Abeokuta’s Premier Luxury Sanctuary
           </div>
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif font-bold tracking-tight mb-6 leading-tight text-balance">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-serif font-bold tracking-tight mb-6 leading-tight break-words max-w-full text-balance">
             Sanctuary of Pure Serenity & Rejuvenation
           </h1>
-          <p className="text-lg md:text-xl text-[#E6E2D6] max-w-2xl mx-auto mb-10 font-light leading-relaxed">
+          <p className="text-base sm:text-lg md:text-xl text-[#E6E2D6] max-w-2xl mx-auto mb-10 font-light leading-relaxed">
             Immerse your senses in bespoke therapeutic massages, revitalizing botanical facials, and holistic wellness rituals at 32 First Avenue, Ibara.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -491,7 +491,7 @@ export default function App() {
       </section>
 
       {/* QUICK HIGHLIGHTS STRIP */}
-      <section className="bg-[#1A2E26] text-[#FAF9F5] py-8 px-6 border-t border-[#254136] animate-fade-in-up">
+      <section className="bg-[#1A2E26] text-[#FAF9F5] py-8 px-4 sm:px-6 border-t border-[#254136] animate-fade-in-up w-full max-w-full">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-6 text-center md:text-left">
           <div className="flex items-center justify-center md:justify-start gap-4">
             <div className="w-12 h-12 rounded-full bg-[#D4AF37]/20 text-[#D4AF37] flex items-center justify-center shrink-0">
@@ -533,40 +533,40 @@ export default function App() {
       </section>
 
       {/* TREATMENTS & SERVICES MENU */}
-      <section id="services" className="py-24 px-6 lg:px-12 max-w-7xl mx-auto animate-fade-in-up">
-        <div className="text-center max-w-2xl mx-auto mb-16">
+      <section id="services" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto animate-fade-in-up w-full max-w-full">
+        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
           <span className="text-xs uppercase tracking-widest text-[#8C7A5B] font-semibold block mb-3">Our Menu of Bliss</span>
-          <h2 className="text-3xl md:text-5xl font-serif font-bold text-[#1A2E26] mb-4">Therapeutic Treatments & Rituals</h2>
+          <h2 className="text-2xl sm:text-3xl md:text-5xl font-serif font-bold text-[#1A2E26] mb-4">Therapeutic Treatments & Rituals</h2>
           <p className="text-[#554F47] text-sm md:text-base">Designed to restore harmony to your mind, body, and spirit in our tranquil Ibara oasis.</p>
           
-          <div className="flex flex-wrap items-center justify-center gap-2 mt-8 p-1.5 bg-[#EFECE6] rounded-full max-w-fit mx-auto">
+          <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 mt-8 p-1.5 bg-[#EFECE6] rounded-2xl sm:rounded-full w-full max-w-2xl mx-auto">
             <button 
               onClick={() => setActiveCategory('all')} 
-              className={`px-5 py-2 text-xs font-medium rounded-full transition-all ${activeCategory === 'all' ? 'bg-[#1A2E26] text-[#FAF9F5] shadow-sm' : 'text-[#554F47] hover:text-[#1A2E26]'}`}
+              className={`px-3.5 sm:px-5 py-2 text-xs font-medium rounded-full transition-all shrink-0 ${activeCategory === 'all' ? 'bg-[#1A2E26] text-[#FAF9F5] shadow-sm' : 'text-[#554F47] hover:text-[#1A2E26]'}`}
             >
               All Treatments
             </button>
             <button 
               onClick={() => setActiveCategory('massages')} 
-              className={`px-5 py-2 text-xs font-medium rounded-full transition-all ${activeCategory === 'massages' ? 'bg-[#1A2E26] text-[#FAF9F5] shadow-sm' : 'text-[#554F47] hover:text-[#1A2E26]'}`}
+              className={`px-3.5 sm:px-5 py-2 text-xs font-medium rounded-full transition-all shrink-0 ${activeCategory === 'massages' ? 'bg-[#1A2E26] text-[#FAF9F5] shadow-sm' : 'text-[#554F47] hover:text-[#1A2E26]'}`}
             >
               Massages
             </button>
             <button 
               onClick={() => setActiveCategory('facials')} 
-              className={`px-5 py-2 text-xs font-medium rounded-full transition-all ${activeCategory === 'facials' ? 'bg-[#1A2E26] text-[#FAF9F5] shadow-sm' : 'text-[#554F47] hover:text-[#1A2E26]'}`}
+              className={`px-3.5 sm:px-5 py-2 text-xs font-medium rounded-full transition-all shrink-0 ${activeCategory === 'facials' ? 'bg-[#1A2E26] text-[#FAF9F5] shadow-sm' : 'text-[#554F47] hover:text-[#1A2E26]'}`}
             >
               Facials
             </button>
             <button 
               onClick={() => setActiveCategory('rituals')} 
-              className={`px-5 py-2 text-xs font-medium rounded-full transition-all ${activeCategory === 'rituals' ? 'bg-[#1A2E26] text-[#FAF9F5] shadow-sm' : 'text-[#554F47] hover:text-[#1A2E26]'}`}
+              className={`px-3.5 sm:px-5 py-2 text-xs font-medium rounded-full transition-all shrink-0 ${activeCategory === 'rituals' ? 'bg-[#1A2E26] text-[#FAF9F5] shadow-sm' : 'text-[#554F47] hover:text-[#1A2E26]'}`}
             >
               Body Rituals & Sauna
             </button>
             <button 
               onClick={() => setActiveCategory('packages')} 
-              className={`px-5 py-2 text-xs font-medium rounded-full transition-all ${activeCategory === 'packages' ? 'bg-[#1A2E26] text-[#FAF9F5] shadow-sm' : 'text-[#554F47] hover:text-[#1A2E26]'}`}
+              className={`px-3.5 sm:px-5 py-2 text-xs font-medium rounded-full transition-all shrink-0 ${activeCategory === 'packages' ? 'bg-[#1A2E26] text-[#FAF9F5] shadow-sm' : 'text-[#554F47] hover:text-[#1A2E26]'}`}
             >
               Packages
             </button>
@@ -611,11 +611,11 @@ export default function App() {
       </section>
 
       {/* FAQ SECTION */}
-      <section id="faq" className="py-24 px-6 lg:px-12 bg-[#F4F1EA] border-y border-[#E6E2D6] animate-fade-in-up">
+      <section id="faq" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-12 bg-[#F4F1EA] border-y border-[#E6E2D6] animate-fade-in-up w-full max-w-full">
         <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-16">
+          <div className="text-center mb-12 sm:mb-16">
             <span className="text-xs uppercase tracking-widest text-[#8C7A5B] font-semibold block mb-3">Got Questions?</span>
-            <h2 className="text-3xl md:text-5xl font-serif font-bold text-[#1A2E26] mb-4">Frequently Asked Questions</h2>
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-serif font-bold text-[#1A2E26] mb-4">Frequently Asked Questions</h2>
             <p className="text-[#554F47] text-sm md:text-base">Everything you need to know about visiting Dr Spa Beauty and Wellness in Ibara, Abeokuta.</p>
           </div>
 
@@ -629,13 +629,13 @@ export default function App() {
                 >
                   <button 
                     onClick={() => setOpenFaqIndex(isOpen ? null : index)}
-                    className="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-serif font-semibold text-lg text-[#1A2E26] hover:bg-[#FAF9F5] transition-colors"
+                    className="w-full px-5 sm:px-6 py-4 sm:py-5 text-left flex items-center justify-between gap-4 font-serif font-semibold text-base sm:text-lg text-[#1A2E26] hover:bg-[#FAF9F5] transition-colors"
                   >
                     <span>{faq.question}</span>
                     <ChevronDown className={`w-5 h-5 text-[#8C7A5B] transition-transform duration-300 shrink-0 ${isOpen ? 'rotate-180' : ''}`} />
                   </button>
                   {isOpen && (
-                    <div className="px-6 pb-6 text-sm text-[#554F47] leading-relaxed border-t border-[#F0ECE1] pt-4">
+                    <div className="px-5 sm:px-6 pb-5 sm:pb-6 text-sm text-[#554F47] leading-relaxed border-t border-[#F0ECE1] pt-4">
                       {faq.answer}
                     </div>
                   )}
@@ -647,8 +647,8 @@ export default function App() {
       </section>
 
       {/* ABOUT US & GALLERY SECTION */}
-      <section id="about" className="py-24 px-6 lg:px-12 max-w-7xl mx-auto animate-fade-in-up">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <section id="about" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto animate-fade-in-up w-full max-w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-16 items-center">
           <div>
             <span className="text-xs uppercase tracking-widest text-[#8C7A5B] font-semibold block mb-3">Our Philosophy</span>
             <h2 className="text-3xl md:text-5xl font-serif font-bold text-[#1A2E26] mb-6">A Haven of Tranquility in Ibara, Abeokuta</h2>
@@ -723,13 +723,13 @@ export default function App() {
       </section>
 
       {/* TESTIMONIALS */}
-      <section className="py-20 bg-[#F4F1EA] px-6 lg:px-12 border-y border-[#E6E2D6] animate-fade-in-up">
+      <section className="py-16 sm:py-20 bg-[#F4F1EA] px-4 sm:px-6 lg:px-12 border-y border-[#E6E2D6] animate-fade-in-up w-full max-w-full">
         <div className="max-w-6xl mx-auto text-center">
           <span className="text-xs uppercase tracking-widest text-[#8C7A5B] font-semibold block mb-3">Client Experiences</span>
-          <h2 className="text-3xl md:text-4xl font-serif font-bold text-[#1A2E26] mb-12">Words from Our Valued Guests</h2>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-[#1A2E26] mb-8 sm:mb-12">Words from Our Valued Guests</h2>
           
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-white p-8 rounded-2xl shadow-sm border border-[#E6E2D6] text-left flex flex-col justify-between hover-scale-card">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+            <div className="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-[#E6E2D6] text-left flex flex-col justify-between hover-scale-card">
               <div>
                 <div className="flex items-center gap-1 text-[#D4AF37] mb-4">
                   {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-current" />)}
@@ -744,7 +744,7 @@ export default function App() {
               </div>
             </div>
 
-            <div className="bg-white p-8 rounded-2xl shadow-sm border border-[#E6E2D6] text-left flex flex-col justify-between hover-scale-card">
+            <div className="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-[#E6E2D6] text-left flex flex-col justify-between hover-scale-card">
               <div>
                 <div className="flex items-center gap-1 text-[#D4AF37] mb-4">
                   {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-current" />)}
@@ -759,7 +759,7 @@ export default function App() {
               </div>
             </div>
 
-            <div className="bg-white p-8 rounded-2xl shadow-sm border border-[#E6E2D6] text-left flex flex-col justify-between hover-scale-card">
+            <div className="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-[#E6E2D6] text-left flex flex-col justify-between hover-scale-card">
               <div>
                 <div className="flex items-center gap-1 text-[#D4AF37] mb-4">
                   {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-current" />)}
@@ -778,11 +778,11 @@ export default function App() {
       </section>
 
       {/* LOCATION & CONTACT SECTION */}
-      <section id="location" className="py-24 px-6 lg:px-12 max-w-7xl mx-auto animate-fade-in-up">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <section id="location" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto animate-fade-in-up w-full max-w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 items-center">
           <div>
             <span className="text-xs uppercase tracking-widest text-[#8C7A5B] font-semibold block mb-3">Visit Our Sanctuary</span>
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-[#1A2E26] mb-6">Location & Hours</h2>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-[#1A2E26] mb-6">Location & Hours</h2>
             <div className="space-y-6 text-sm text-[#554F47] mb-8">
               <div className="flex items-start gap-4">
                 <div className="w-10 h-10 rounded-full bg-[#1A2E26] text-[#D4AF37] flex items-center justify-center shrink-0">
@@ -819,15 +819,15 @@ export default function App() {
 
             <button 
               onClick={() => handleOpenBooking()}
-              className="px-8 py-4 bg-[#1A2E26] text-[#FAF9F5] rounded-full font-semibold text-sm uppercase tracking-wider hover:bg-[#254136] transition-all shadow-md"
+              className="w-full sm:w-auto px-8 py-4 bg-[#1A2E26] text-[#FAF9F5] rounded-full font-semibold text-sm uppercase tracking-wider hover:bg-[#254136] transition-all shadow-md"
             >
               Reserve Your Treatment
             </button>
           </div>
 
-          <div className="bg-[#EFECE6] p-4 rounded-3xl border border-[#E6E2D6] h-[450px] flex flex-col items-center justify-center relative overflow-hidden text-center hover-scale-card">
+          <div className="bg-[#EFECE6] p-4 rounded-3xl border border-[#E6E2D6] h-[450px] flex flex-col items-center justify-center relative overflow-hidden text-center hover-scale-card w-full max-w-full">
             <div className="absolute inset-0 bg-cover bg-center opacity-30" style={{ backgroundImage: `url('/public/assets/aistudio/image_ff116268.png')` }} />
-            <div className="relative z-10 bg-white/90 backdrop-blur-md p-8 rounded-2xl max-w-md shadow-lg border border-[#E6E2D6]">
+            <div className="relative z-10 bg-white/90 backdrop-blur-md p-6 sm:p-8 rounded-2xl max-w-md w-full shadow-lg border border-[#E6E2D6]">
               <MapPin className="w-12 h-12 text-[#1A2E26] mx-auto mb-4" />
               <h3 className="font-serif font-bold text-xl text-[#1A2E26] mb-2">Dr Spa Beauty and Wellness</h3>
               <p className="text-xs text-[#554F47] mb-4">32 First Avenue, Ibara, Abeokuta 111102, Ogun State</p>
@@ -845,8 +845,8 @@ export default function App() {
       </section>
 
       {/* FOOTER */}
-      <footer className="bg-[#1A2E26] text-[#FAF9F5] py-16 px-6 lg:px-12 border-t border-[#254136]">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+      <footer className="bg-[#1A2E26] text-[#FAF9F5] py-12 sm:py-16 px-4 sm:px-6 lg:px-12 border-t border-[#254136] w-full max-w-full">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 sm:gap-12 mb-12">
           <div>
             <div className="flex items-center gap-2 mb-4">
               <div className="w-8 h-8 rounded-full bg-[#D4AF37] text-[#1A2E26] flex items-center justify-center font-serif font-bold text-lg">
@@ -894,11 +894,11 @@ export default function App() {
 
       {/* BOOKING MODAL */}
       {bookingModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto animate-fade-in-up">
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+          <div className="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto animate-fade-in-up">
             <button 
               onClick={() => setBookingModalOpen(false)}
-              className="absolute top-6 right-6 text-slate-400 hover:text-slate-600 p-2"
+              className="absolute top-4 sm:top-6 right-4 sm:right-6 text-slate-400 hover:text-slate-600 p-2"
             >
               <X className="w-5 h-5" />
             </button>
