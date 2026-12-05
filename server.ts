@@ -11,6 +11,8 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 app.use(express.json());
+app.use('/public', express.static(path.join(__dirname, 'public')));
+app.use('/src/assets', express.static(path.join(__dirname, 'src/assets')));
 
 const ai = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY,

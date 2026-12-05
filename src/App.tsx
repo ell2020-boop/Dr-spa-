@@ -245,7 +245,7 @@ export default function App() {
       category: 'massages',
       duration: '75 mins',
       price: '₦45,000',
-      image: '/src/assets/images/nigeria_spa_massage_1796412798349.jpg',
+      image: '/src/assets/images/nigeria_deep_tissue_1796419002870.jpg',
       description: 'Targeted pressure therapy focusing on deeper layers of muscle tissue to release chronic tension and athletic fatigue.'
     },
     {
@@ -254,8 +254,26 @@ export default function App() {
       category: 'massages',
       duration: '90 mins',
       price: '₦55,000',
-      image: '/src/assets/images/nigeria_spa_massage_1796412798349.jpg',
+      image: '/src/assets/images/nigeria_hot_stone_1796419001942.jpg',
       description: 'Smooth, heated basalt stones placed on key energy points combined with warm oils for profound muscle relaxation.'
+    },
+    {
+      id: 'pedicure',
+      name: 'Deluxe Pedicure & Foot Reflexology',
+      category: 'rituals',
+      duration: '50 mins',
+      price: '₦25,000',
+      image: '/public/assets/aistudio/image_ff116268.png',
+      description: 'Plush armchair relaxation against our signature Dr. Spa botanical wall with soothing foot soak, exfoliating scrub, and nail therapy.'
+    },
+    {
+      id: 'privatetherapy',
+      name: 'Private Suite Chromotherapy Retreat',
+      category: 'massages',
+      duration: '60 mins',
+      price: '₦40,000',
+      image: '/public/assets/aistudio/image_59405e6a.png',
+      description: 'Immersive therapeutic bodywork in our private suite featuring calming mood lighting and revitalizing muscle therapy.'
     },
     {
       id: 'facial',
@@ -361,10 +379,10 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF9F5] text-[#2C2A29] font-sans selection:bg-[#D4AF37]/20">
+    <div className="min-h-screen w-full overflow-x-hidden bg-[#FAF9F5] text-[#2C2A29] font-sans selection:bg-[#D4AF37]/20">
       
       {/* TOP NOTIFICATION BAR */}
-      <div className="bg-[#1A2E26] text-[#FAF9F5] text-xs py-2 px-4 tracking-wider font-medium flex items-center justify-between sm:justify-center gap-6">
+      <div className="bg-[#1A2E26] text-[#FAF9F5] text-xs py-2 px-4 tracking-wider font-medium flex items-center justify-between sm:justify-center gap-6 animate-fade-in-up">
         <span className="hidden sm:inline">✨ 32 First Avenue, Ibara, Abeokuta, Ogun State</span>
         <span className="hidden md:inline">·</span>
         <span>Open Daily: 9:00 AM – 9:00 PM</span>
@@ -378,7 +396,7 @@ export default function App() {
       </div>
 
       {/* TOP BAR CONTRACT */}
-      <header className="sticky top-0 z-40 bg-[#FAF9F5]/90 backdrop-blur-md border-b border-[#E6E2D6] px-4 sm:px-6 lg:px-12 py-3 sm:py-4 flex items-center justify-between gap-4 sm:gap-8">
+      <header className="sticky top-0 z-40 bg-[#FAF9F5]/90 backdrop-blur-md border-b border-[#E6E2D6] px-4 sm:px-6 lg:px-12 py-3 sm:py-4 flex items-center justify-between gap-4 sm:gap-8 animate-fade-in-up">
         <a href="#" className="flex items-center gap-2 group whitespace-nowrap shrink-0">
           <div className="w-10 h-10 rounded-full bg-[#1A2E26] text-[#D4AF37] flex items-center justify-center font-serif text-xl font-bold shadow-sm">
             Dr
@@ -416,7 +434,7 @@ export default function App() {
 
       {/* MOBILE MENU */}
       {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-0 z-30 bg-[#FAF9F5] pt-24 px-6 flex flex-col gap-6 text-lg font-medium">
+        <div className="lg:hidden fixed inset-0 z-30 bg-[#FAF9F5] pt-24 px-6 flex flex-col gap-6 text-lg font-medium animate-fade-in-up">
           <a href="#services" onClick={() => setMobileMenuOpen(false)} className="py-2 border-b border-[#E6E2D6]">Treatments</a>
           <a href="#packages" onClick={() => setMobileMenuOpen(false)} className="py-2 border-b border-[#E6E2D6]">Packages</a>
           <a href="#faq" onClick={() => setMobileMenuOpen(false)} className="py-2 border-b border-[#E6E2D6]">FAQ</a>
@@ -431,14 +449,15 @@ export default function App() {
         </div>
       )}
 
-      {/* HERO SECTION */}
-      <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
+      {/* HERO SECTION - EAGER LOADED IMAGE */}
+      <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden animate-fade-in-up">
         <div className="absolute inset-0 z-0">
           <img 
             src="/src/assets/images/nigeria_spa_hero_1796412910807.jpg" 
             alt="Dr Spa Sanctuary" 
-            className="w-full h-full object-cover object-center scale-105 animate-pulse duration-1000"
-            style={{ animationDuration: '10s' }}
+            loading="eager"
+            fetchPriority="high"
+            className="w-full h-full object-cover object-center scale-105"
             referrerPolicy="no-referrer"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#1A2E26]/90 via-[#1A2E26]/70 to-black/50" />
@@ -472,7 +491,7 @@ export default function App() {
       </section>
 
       {/* QUICK HIGHLIGHTS STRIP */}
-      <section className="bg-[#1A2E26] text-[#FAF9F5] py-8 px-6 border-t border-[#254136]">
+      <section className="bg-[#1A2E26] text-[#FAF9F5] py-8 px-6 border-t border-[#254136] animate-fade-in-up">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-6 text-center md:text-left">
           <div className="flex items-center justify-center md:justify-start gap-4">
             <div className="w-12 h-12 rounded-full bg-[#D4AF37]/20 text-[#D4AF37] flex items-center justify-center shrink-0">
@@ -514,7 +533,7 @@ export default function App() {
       </section>
 
       {/* TREATMENTS & SERVICES MENU */}
-      <section id="services" className="py-24 px-6 lg:px-12 max-w-7xl mx-auto">
+      <section id="services" className="py-24 px-6 lg:px-12 max-w-7xl mx-auto animate-fade-in-up">
         <div className="text-center max-w-2xl mx-auto mb-16">
           <span className="text-xs uppercase tracking-widest text-[#8C7A5B] font-semibold block mb-3">Our Menu of Bliss</span>
           <h2 className="text-3xl md:text-5xl font-serif font-bold text-[#1A2E26] mb-4">Therapeutic Treatments & Rituals</h2>
@@ -556,11 +575,12 @@ export default function App() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredServices.map(service => (
-            <div key={service.id} className="bg-white rounded-2xl overflow-hidden border border-[#E6E2D6] hover:shadow-xl transition-all duration-300 flex flex-col group">
+            <div key={service.id} className="bg-white rounded-2xl overflow-hidden border border-[#E6E2D6] hover-scale-card flex flex-col group">
               <div className="relative h-60 overflow-hidden">
                 <img 
                   src={service.image} 
                   alt={service.name} 
+                  loading="lazy"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   referrerPolicy="no-referrer"
                 />
@@ -591,7 +611,7 @@ export default function App() {
       </section>
 
       {/* FAQ SECTION */}
-      <section id="faq" className="py-24 px-6 lg:px-12 bg-[#F4F1EA] border-y border-[#E6E2D6]">
+      <section id="faq" className="py-24 px-6 lg:px-12 bg-[#F4F1EA] border-y border-[#E6E2D6] animate-fade-in-up">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-16">
             <span className="text-xs uppercase tracking-widest text-[#8C7A5B] font-semibold block mb-3">Got Questions?</span>
@@ -605,7 +625,7 @@ export default function App() {
               return (
                 <div 
                   key={index}
-                  className="bg-white rounded-2xl border border-[#E6E2D6] overflow-hidden transition-all shadow-sm"
+                  className="bg-white rounded-2xl border border-[#E6E2D6] overflow-hidden transition-all shadow-sm hover-scale-card"
                 >
                   <button 
                     onClick={() => setOpenFaqIndex(isOpen ? null : index)}
@@ -627,7 +647,7 @@ export default function App() {
       </section>
 
       {/* ABOUT US & GALLERY SECTION */}
-      <section id="about" className="py-24 px-6 lg:px-12 max-w-7xl mx-auto">
+      <section id="about" className="py-24 px-6 lg:px-12 max-w-7xl mx-auto animate-fade-in-up">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div>
             <span className="text-xs uppercase tracking-widest text-[#8C7A5B] font-semibold block mb-3">Our Philosophy</span>
@@ -650,30 +670,66 @@ export default function App() {
             </div>
           </div>
           <div className="grid grid-cols-2 gap-4">
-            <img 
-              src="/src/assets/images/nigeria_spa_interior_1796412911310.jpg" 
-              alt="Dr Spa Lounge" 
-              className="rounded-2xl object-cover h-64 w-full shadow-lg"
-              referrerPolicy="no-referrer"
-            />
-            <img 
-              src="/src/assets/images/nigeria_spa_sauna_1796412911649.jpg" 
-              alt="Sauna Sanctuary" 
-              className="rounded-2xl object-cover h-64 w-full shadow-lg mt-8"
-              referrerPolicy="no-referrer"
-            />
+            <div className="relative group overflow-hidden rounded-2xl shadow-lg">
+              <img 
+                src="/public/assets/aistudio/image_ff116268.png" 
+                alt="Dr Spa Neon Wall & Pedicure Lounge" 
+                loading="lazy"
+                className="rounded-2xl object-cover h-56 w-full hover-scale-card"
+                referrerPolicy="no-referrer"
+              />
+              <div className="absolute bottom-2 left-2 right-2 bg-[#1A2E26]/85 backdrop-blur-sm text-white px-3 py-1 rounded-lg text-[11px] font-medium text-center">
+                Pedicure Lounge & Neon Wall
+              </div>
+            </div>
+            <div className="relative group overflow-hidden rounded-2xl shadow-lg">
+              <img 
+                src="/public/assets/aistudio/image_59405e6a.png" 
+                alt="Private Chromotherapy Treatment Room" 
+                loading="lazy"
+                className="rounded-2xl object-cover h-56 w-full hover-scale-card"
+                referrerPolicy="no-referrer"
+              />
+              <div className="absolute bottom-2 left-2 right-2 bg-[#1A2E26]/85 backdrop-blur-sm text-white px-3 py-1 rounded-lg text-[11px] font-medium text-center">
+                Private Mood Therapy Suite
+              </div>
+            </div>
+            <div className="relative group overflow-hidden rounded-2xl shadow-lg">
+              <img 
+                src="/public/assets/aistudio/image_e163f9c6.png" 
+                alt="Dr Spa Beauty & Hair Styling Studio" 
+                loading="lazy"
+                className="rounded-2xl object-cover h-56 w-full hover-scale-card"
+                referrerPolicy="no-referrer"
+              />
+              <div className="absolute bottom-2 left-2 right-2 bg-[#1A2E26]/85 backdrop-blur-sm text-white px-3 py-1 rounded-lg text-[11px] font-medium text-center">
+                Beauty & Styling Studio
+              </div>
+            </div>
+            <div className="relative group overflow-hidden rounded-2xl shadow-lg">
+              <img 
+                src="/src/assets/images/nigeria_spa_interior_1796412911310.jpg" 
+                alt="Reception & Relaxation Sanctuary" 
+                loading="lazy"
+                className="rounded-2xl object-cover h-56 w-full hover-scale-card"
+                referrerPolicy="no-referrer"
+              />
+              <div className="absolute bottom-2 left-2 right-2 bg-[#1A2E26]/85 backdrop-blur-sm text-white px-3 py-1 rounded-lg text-[11px] font-medium text-center">
+                Sanctuary Reception
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* TESTIMONIALS */}
-      <section className="py-20 bg-[#F4F1EA] px-6 lg:px-12 border-y border-[#E6E2D6]">
+      <section className="py-20 bg-[#F4F1EA] px-6 lg:px-12 border-y border-[#E6E2D6] animate-fade-in-up">
         <div className="max-w-6xl mx-auto text-center">
           <span className="text-xs uppercase tracking-widest text-[#8C7A5B] font-semibold block mb-3">Client Experiences</span>
           <h2 className="text-3xl md:text-4xl font-serif font-bold text-[#1A2E26] mb-12">Words from Our Valued Guests</h2>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-white p-8 rounded-2xl shadow-sm border border-[#E6E2D6] text-left flex flex-col justify-between">
+            <div className="bg-white p-8 rounded-2xl shadow-sm border border-[#E6E2D6] text-left flex flex-col justify-between hover-scale-card">
               <div>
                 <div className="flex items-center gap-1 text-[#D4AF37] mb-4">
                   {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-current" />)}
@@ -688,7 +744,7 @@ export default function App() {
               </div>
             </div>
 
-            <div className="bg-white p-8 rounded-2xl shadow-sm border border-[#E6E2D6] text-left flex flex-col justify-between">
+            <div className="bg-white p-8 rounded-2xl shadow-sm border border-[#E6E2D6] text-left flex flex-col justify-between hover-scale-card">
               <div>
                 <div className="flex items-center gap-1 text-[#D4AF37] mb-4">
                   {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-current" />)}
@@ -703,7 +759,7 @@ export default function App() {
               </div>
             </div>
 
-            <div className="bg-white p-8 rounded-2xl shadow-sm border border-[#E6E2D6] text-left flex flex-col justify-between">
+            <div className="bg-white p-8 rounded-2xl shadow-sm border border-[#E6E2D6] text-left flex flex-col justify-between hover-scale-card">
               <div>
                 <div className="flex items-center gap-1 text-[#D4AF37] mb-4">
                   {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-current" />)}
@@ -722,7 +778,7 @@ export default function App() {
       </section>
 
       {/* LOCATION & CONTACT SECTION */}
-      <section id="location" className="py-24 px-6 lg:px-12 max-w-7xl mx-auto">
+      <section id="location" className="py-24 px-6 lg:px-12 max-w-7xl mx-auto animate-fade-in-up">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div>
             <span className="text-xs uppercase tracking-widest text-[#8C7A5B] font-semibold block mb-3">Visit Our Sanctuary</span>
@@ -769,8 +825,8 @@ export default function App() {
             </button>
           </div>
 
-          <div className="bg-[#EFECE6] p-4 rounded-3xl border border-[#E6E2D6] h-[450px] flex flex-col items-center justify-center relative overflow-hidden text-center">
-            <div className="absolute inset-0 bg-cover bg-center opacity-30" style={{ backgroundImage: `url('/src/assets/images/nigeria_spa_interior_1796412911310.jpg')` }} />
+          <div className="bg-[#EFECE6] p-4 rounded-3xl border border-[#E6E2D6] h-[450px] flex flex-col items-center justify-center relative overflow-hidden text-center hover-scale-card">
+            <div className="absolute inset-0 bg-cover bg-center opacity-30" style={{ backgroundImage: `url('/public/assets/aistudio/image_ff116268.png')` }} />
             <div className="relative z-10 bg-white/90 backdrop-blur-md p-8 rounded-2xl max-w-md shadow-lg border border-[#E6E2D6]">
               <MapPin className="w-12 h-12 text-[#1A2E26] mx-auto mb-4" />
               <h3 className="font-serif font-bold text-xl text-[#1A2E26] mb-2">Dr Spa Beauty and Wellness</h3>
@@ -839,7 +895,7 @@ export default function App() {
       {/* BOOKING MODAL */}
       {bookingModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+          <div className="bg-white rounded-3xl max-w-lg w-full p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto animate-fade-in-up">
             <button 
               onClick={() => setBookingModalOpen(false)}
               className="absolute top-6 right-6 text-slate-400 hover:text-slate-600 p-2"
