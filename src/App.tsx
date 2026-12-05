@@ -207,10 +207,20 @@ function BuiltByBadge() {
 }
 
 export default function App() {
+  const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeCategory, setActiveCategory] = useState('all');
   const [bookingModalOpen, setBookingModalOpen] = useState(false);
   const [selectedServiceForBooking, setSelectedServiceForBooking] = useState<any>(null);
+
+  // Track window scroll for sticky navbar dark theme transition
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 25);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   // FAQ Accordion State
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
@@ -381,76 +391,163 @@ export default function App() {
   return (
     <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#FAF9F5] text-[#2C2A29] font-sans selection:bg-[#D4AF37]/20">
       
-      {/* TOP NOTIFICATION BAR */}
-      <div className="bg-[#1A2E26] text-[#FAF9F5] text-xs py-2 px-3 sm:px-4 tracking-wider font-medium flex items-center justify-between sm:justify-center gap-2 sm:gap-6 animate-fade-in-up w-full max-w-full">
-        <span className="hidden sm:inline">✨ 32 First Avenue, Ibara, Abeokuta, Ogun State</span>
-        <span className="hidden md:inline">·</span>
-        <span className="truncate text-[11px] sm:text-xs">Open Daily: 9:00 AM – 9:00 PM</span>
-        <span className="hidden md:inline">·</span>
+      {/* TOP ANNOUNCEMENT BAR */}
+      <div className="relative z-40 bg-[#1A2E26] text-[#FAF9F5]/80 text-[9px] sm:text-[10px] tracking-[0.13em] uppercase min-h-[34px] sm:min-h-[38px] px-4 sm:px-6 lg:px-12 flex items-center justify-between sm:justify-start gap-3 w-full max-w-full border-b border-white/10">
+        <span className="hidden sm:inline">32 First Avenue, Ibara, Abeokuta</span>
+        <span className="hidden sm:inline-block w-1 h-1 rounded-full bg-[#D4AF37]" aria-hidden="true" />
+        <span className="truncate font-medium">Open Daily: 9:00 AM – 9:00 PM</span>
         <a 
           href="tel:+2348030003777" 
-          className="inline-flex items-center gap-1.5 bg-[#D4AF37] text-[#1A2E26] px-2.5 sm:px-3 py-1 rounded-full text-xs font-semibold hover:bg-[#E5C158] transition-colors shadow-sm shrink-0 whitespace-nowrap"
+          className="ml-auto inline-flex items-center gap-1.5 text-[#D4AF37] hover:text-[#FAF9F5] font-bold transition-colors shrink-0 whitespace-nowrap"
         >
-          <Phone className="w-3.5 h-3.5" /> Call Us
+          <Phone className="w-3 h-3" /> Call Us <span aria-hidden="true">↗</span>
         </a>
       </div>
 
-      {/* TOP BAR / HEADER */}
-      <header className="sticky top-0 z-40 bg-[#FAF9F5]/90 backdrop-blur-md border-b border-[#E6E2D6] px-3 sm:px-6 lg:px-12 py-2.5 sm:py-4 flex items-center justify-between gap-2 sm:gap-8 animate-fade-in-up w-full max-w-full">
-        <a href="#" className="flex items-center gap-2 group whitespace-nowrap shrink-0">
-          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#1A2E26] text-[#D4AF37] flex items-center justify-center font-serif text-lg sm:text-xl font-bold shadow-sm">
-            Dr
-          </div>
-          <div>
-            <span className="font-serif text-lg sm:text-xl font-bold tracking-tight text-[#1A2E26] block leading-tight">Dr Spa</span>
-            <span className="text-[9px] sm:text-[10px] uppercase tracking-widest text-[#766E65] block">Beauty & Wellness</span>
-          </div>
-        </a>
+      {/* SITE HEADER - TRANSPARENT OVER HERO, STICKY DARK THEME ON SCROLL */}
+      <header className={`${
+        isScrolled 
+          ? 'fixed top-0 left-0 right-0 bg-[#1A2E26]/95 backdrop-blur-md shadow-[0_8px_28px_rgba(0,0,0,0.22)] border-b border-white/10 text-[#FAF9F5]' 
+          : mobileMenuOpen
+            ? 'fixed top-[34px] sm:top-[38px] left-0 right-0 bg-[#1A2E26] border-b border-white/10 text-[#FAF9F5]'
+            : 'absolute top-[34px] sm:top-[38px] left-0 right-0 bg-transparent text-[#FAF9F5]'
+      } z-40 transition-all duration-300 px-4 sm:px-6 lg:px-12 w-full max-w-full`}>
+        <div className={`max-w-7xl mx-auto flex items-center justify-between gap-4 transition-all duration-300 ${
+          isScrolled ? 'min-h-[64px] sm:min-h-[72px]' : 'min-h-[74px] sm:min-h-[88px]'
+        }`}>
+          {/* BRAND LOCKUP */}
+          <a href="#" className="inline-flex items-center gap-2.5 group whitespace-nowrap shrink-0">
+            <span className="grid place-items-center w-[35px] h-[35px] sm:w-[39px] sm:h-[39px] rounded-full border border-current font-serif text-[17px] sm:text-[19px] leading-none transition-colors group-hover:border-[#D4AF37] group-hover:text-[#D4AF37]">
+              Dr
+            </span>
+            <span className="grid gap-0 leading-none">
+              <strong className="font-serif text-[21px] sm:text-[24px] font-normal tracking-[-0.03em] leading-none">
+                Dr Spa
+              </strong>
+              <small className="mt-1 text-[7px] sm:text-[8px] font-extrabold tracking-[0.22em] uppercase opacity-75">
+                Beauty & Wellness
+              </small>
+            </span>
+          </a>
 
-        <nav className="hidden lg:flex items-center gap-8 text-sm font-medium text-[#554F47]">
-          <a href="#services" className="hover:text-[#1A2E26] transition-colors whitespace-nowrap shrink-0">Treatments</a>
-          <a href="#packages" className="hover:text-[#1A2E26] transition-colors whitespace-nowrap shrink-0">Packages</a>
-          <a href="#faq" className="hover:text-[#1A2E26] transition-colors whitespace-nowrap shrink-0">FAQ</a>
-          <a href="#about" className="hover:text-[#1A2E26] transition-colors whitespace-nowrap shrink-0">About Us</a>
-          <a href="#location" className="hover:text-[#1A2E26] transition-colors whitespace-nowrap shrink-0">Location</a>
-        </nav>
+          {/* DESKTOP NAVIGATION */}
+          <nav className="hidden lg:flex items-center gap-[26px] ml-auto mr-6">
+            {[
+              { label: 'Treatments', href: '#services' },
+              { label: 'Packages', href: '#packages' },
+              { label: 'FAQ', href: '#faq' },
+              { label: 'About Us', href: '#about' },
+              { label: 'Location', href: '#location' },
+            ].map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="relative py-2 text-[11px] font-bold tracking-[0.08em] uppercase opacity-80 hover:opacity-100 transition-opacity whitespace-nowrap shrink-0 group"
+              >
+                {item.label}
+                <span className="absolute left-0 right-0 bottom-0.5 h-[1px] bg-current scale-x-0 group-hover:scale-x-100 origin-right group-hover:origin-left transition-transform duration-300" />
+              </a>
+            ))}
+          </nav>
 
-        <div className="flex items-center gap-3 shrink-0">
-          <button 
-            onClick={() => handleOpenBooking()}
-            className="hidden lg:inline-flex px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#FAF9F5] bg-[#1A2E26] rounded-full hover:bg-[#254136] transition-all shadow-sm whitespace-nowrap shrink-0"
-          >
-            Book Appointment
-          </button>
+          {/* DESKTOP CTA BUTTON */}
+          <div className="hidden lg:flex items-center shrink-0">
+            <button 
+              onClick={() => handleOpenBooking()}
+              className={`inline-flex items-center justify-center gap-3 min-h-[42px] px-5 rounded-[2px] text-[10px] font-extrabold uppercase tracking-[0.12em] transition-all whitespace-nowrap shrink-0 ${
+                isScrolled 
+                  ? 'bg-[#D4AF37] text-[#1A2E26] hover:bg-[#E5C158]' 
+                  : 'bg-[#FAF9F5] text-[#1A2E26] hover:bg-[#D4AF37]'
+              }`}
+            >
+              <span>Book a treatment</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+
+          {/* MOBILE EDITORIAL MENU TOGGLE ("MENU" + 2 HAIRLINES) */}
           <button 
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 text-[#1A2E26] hover:bg-[#EFECE6] rounded-full transition-colors shrink-0 focus:outline-none flex items-center justify-center"
+            className="lg:hidden inline-flex items-center gap-2.5 py-2 text-current bg-transparent border-0 cursor-pointer text-[10px] font-extrabold tracking-[0.12em] uppercase shrink-0 focus:outline-none"
+            aria-expanded={mobileMenuOpen}
             aria-label="Toggle Menu"
           >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            <span>{mobileMenuOpen ? 'Close' : 'Menu'}</span>
+            <span className="relative flex flex-col justify-center items-center w-[22px] h-[14px]" aria-hidden="true">
+              <span className={`block w-[22px] h-[1px] bg-current transition-transform duration-200 ${mobileMenuOpen ? 'rotate-45 translate-y-[0.5px]' : '-translate-y-[3px]'}`} />
+              <span className={`block w-[22px] h-[1px] bg-current transition-transform duration-200 ${mobileMenuOpen ? '-rotate-45 -translate-y-[0.5px]' : 'translate-y-[3px]'}`} />
+            </span>
           </button>
         </div>
+
+        {/* COMPACT MOBILE DROPDOWN MENU */}
+        {mobileMenuOpen && (
+          <>
+            <div 
+              onClick={() => setMobileMenuOpen(false)}
+              className="lg:hidden fixed inset-0 top-[108px] z-30 bg-black/45 backdrop-blur-[2px] transition-opacity"
+            />
+            
+            <div className="lg:hidden absolute top-full left-0 right-0 z-40 bg-[#1A2E26] border-t border-white/10 border-b border-[#254136] text-[#FAF9F5] shadow-2xl py-3 px-4 sm:px-6 animate-fade-in-up">
+              <div className="grid grid-cols-2 gap-x-4 text-xs sm:text-sm">
+                <a 
+                  href="#services" 
+                  onClick={() => setMobileMenuOpen(false)} 
+                  className="py-2.5 border-b border-white/10 font-serif text-base tracking-[-0.02em] hover:text-[#D4AF37] transition-colors flex items-center justify-between"
+                >
+                  <span>Treatments</span>
+                  <span className="text-[11px] opacity-60">↗</span>
+                </a>
+                <a 
+                  href="#packages" 
+                  onClick={() => setMobileMenuOpen(false)} 
+                  className="py-2.5 border-b border-white/10 font-serif text-base tracking-[-0.02em] hover:text-[#D4AF37] transition-colors flex items-center justify-between"
+                >
+                  <span>Packages</span>
+                  <span className="text-[11px] opacity-60">↗</span>
+                </a>
+                <a 
+                  href="#faq" 
+                  onClick={() => setMobileMenuOpen(false)} 
+                  className="py-2.5 border-b border-white/10 font-serif text-base tracking-[-0.02em] hover:text-[#D4AF37] transition-colors flex items-center justify-between"
+                >
+                  <span>FAQ</span>
+                  <span className="text-[11px] opacity-60">↗</span>
+                </a>
+                <a 
+                  href="#about" 
+                  onClick={() => setMobileMenuOpen(false)} 
+                  className="py-2.5 border-b border-white/10 font-serif text-base tracking-[-0.02em] hover:text-[#D4AF37] transition-colors flex items-center justify-between"
+                >
+                  <span>About Us</span>
+                  <span className="text-[11px] opacity-60">↗</span>
+                </a>
+                <a 
+                  href="#location" 
+                  onClick={() => setMobileMenuOpen(false)} 
+                  className="col-span-2 py-2.5 border-b border-white/10 font-serif text-base tracking-[-0.02em] hover:text-[#D4AF37] transition-colors flex items-center justify-between"
+                >
+                  <span>Location & Hours</span>
+                  <span className="text-[11px] opacity-60">↗</span>
+                </a>
+              </div>
+
+              <div className="pt-3">
+                <button 
+                  onClick={() => { setMobileMenuOpen(false); handleOpenBooking(); }}
+                  className="w-full min-h-[42px] bg-[#D4AF37] text-[#1A2E26] hover:bg-[#E5C158] rounded-[2px] text-[10px] uppercase tracking-[0.12em] font-extrabold transition-all shadow-sm flex items-center justify-center gap-2"
+                >
+                  <span>Book a treatment</span>
+                  <span aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </div>
+          </>
+        )}
       </header>
 
-      {/* MOBILE MENU */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-0 z-30 bg-[#FAF9F5] pt-24 px-6 flex flex-col gap-6 text-lg font-medium animate-fade-in-up">
-          <a href="#services" onClick={() => setMobileMenuOpen(false)} className="py-2 border-b border-[#E6E2D6]">Treatments</a>
-          <a href="#packages" onClick={() => setMobileMenuOpen(false)} className="py-2 border-b border-[#E6E2D6]">Packages</a>
-          <a href="#faq" onClick={() => setMobileMenuOpen(false)} className="py-2 border-b border-[#E6E2D6]">FAQ</a>
-          <a href="#about" onClick={() => setMobileMenuOpen(false)} className="py-2 border-b border-[#E6E2D6]">About Us</a>
-          <a href="#location" onClick={() => setMobileMenuOpen(false)} className="py-2 border-b border-[#E6E2D6]">Location & Contact</a>
-          <button 
-            onClick={() => { setMobileMenuOpen(false); handleOpenBooking(); }}
-            className="w-full py-3 bg-[#1A2E26] text-[#FAF9F5] rounded-full text-sm uppercase tracking-wider font-semibold mt-4"
-          >
-            Book Appointment
-          </button>
-        </div>
-      )}
-
       {/* HERO SECTION - EAGER LOADED IMAGE */}
-      <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden animate-fade-in-up">
+      <section className="relative min-h-[88vh] flex items-center justify-center overflow-hidden animate-fade-in-up">
         <div className="absolute inset-0 z-0">
           <img 
             src="/src/assets/images/nigeria_spa_hero_1796412910807.jpg" 
@@ -463,7 +560,7 @@ export default function App() {
           <div className="absolute inset-0 bg-gradient-to-r from-[#1A2E26]/90 via-[#1A2E26]/70 to-black/50" />
         </div>
 
-        <div className="relative z-10 max-w-5xl mx-auto px-6 py-20 text-center text-[#FAF9F5]">
+        <div className="relative z-10 max-w-5xl mx-auto px-6 pt-32 pb-20 sm:pt-36 sm:pb-24 text-center text-[#FAF9F5]">
           <div className="inline-flex items-center gap-2 bg-[#D4AF37]/20 border border-[#D4AF37]/40 px-4 py-1.5 rounded-full text-xs uppercase tracking-widest text-[#D4AF37] mb-6 backdrop-blur-sm">
             <Sparkles className="w-3.5 h-3.5" /> Abeokuta’s Premier Luxury Sanctuary
           </div>
